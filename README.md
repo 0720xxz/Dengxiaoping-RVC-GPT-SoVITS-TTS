@@ -10,33 +10,30 @@
 - 用本模型合成的音频属于深度合成内容，对外发布时按《互联网信息服务深度合成管理规定》等法规显著标识。
 - 训练素材来自公开讲话与影视录音；音色对应真实人物，仓库维护者不代表其本人或相关权利人。权利人提出异议即刻下架。
 
+## 文件分布
+
+- GitHub（本仓库）：说明文档、试听 WAV、`SHA256SUMS.txt`；`.pth` / `.ckpt` 权重以 Git LFS 存放，克隆后执行 `git lfs pull`。
+- Hugging Face 私有仓库：<https://huggingface.co/0720xxz/rcv-dengxiaoping-voice-clone> —— 完整文件（含 Android 的 `.gsvm` 大文件）。
+
 ## 电脑端（GPT-SoVITS V2ProPlus）
 
 | 声音 | GPT 权重 | SoVITS 权重 |
 | --- | --- | --- |
 | 邓小平（电视剧版） | `drama-e16.ckpt` | `Dplus_e16_s368.pth` |
 
-权重以 Git LFS 存放，克隆后执行 `git lfs pull`。在 GPT-SoVITS 中按行加载两个权重，运行环境需另装。
+在 GPT-SoVITS 中按行加载两个权重，运行环境需另装。
 
 ## 安卓端（GSV Mobile 3.2.1）
 
-大文件放在 Release 附件 `weights-v1`：
-
 | 声音 | CPU 声音包 | NPU 声音附件 |
 | --- | --- | --- |
-| 邓小平（电视剧版） | `Dplus_e16.gsvm`（分卷 .001/.002） | `Dplus_e16.qnn.gsvm` |
+| 邓小平（电视剧版） | `Dplus_e16.gsvm` | `Dplus_e16.qnn.gsvm` |
 
-NPU 另需两套声音共用的 `Dplus_e16-pipeline.qnn.gsvm`。先加载 CPU 声音包；用 NPU 时在 QNN 入口导入管道文件与对应声音附件。
-
-分卷合并（cmd）：
-
-```
-copy /b Dplus_e16.gsvm.001 + Dplus_e16.gsvm.002 Dplus_e16.gsvm
-```
+NPU 另需两套声音共用的 `Dplus_e16-pipeline.qnn.gsvm`，见 Hugging Face 仓库。先加载 CPU 声音包；用 NPU 时在 QNN 入口导入管道文件与对应声音附件。
 
 ## 试听与语速
 
-推荐 0.85 倍速：`Dplus_e16-85.wav`。其他 WAV 为测试样本。`Dbase_e16-42.wav.part` 为未传完的中间文件，忽略。
+推荐 0.85 倍速：`Dplus_e16-85.wav`。其他 WAV 为测试样本。`Dbase_e16-42.wav.part` 为未传完的中间文件，未纳入仓库。
 
 语速设置见 `GSV-SPEED.txt`；当前 QNN 模式仅支持 1.0 倍合成。
 
